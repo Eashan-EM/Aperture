@@ -6,6 +6,7 @@ use std::io::copy;
 use std::path::PathBuf;
 use std::path::Path;
 use serde::Deserialize;
+use std::process::Command;
 
 #[derive(Deserialize)]
 struct Config {
@@ -68,7 +69,7 @@ fn apply_wallpaper(file_buf: PathBuf) {
     
     let _ = fs::write(hyprpaper, content);
     
-    
+    Command::new("hyprpaper").spawn().unwrap();
 }
 
 fn download_wallpaper(mut config_file: fs::File) {
@@ -109,7 +110,7 @@ fn main() {
                     if error.kind() == ErrorKind::NotFound {
                         println!("File {} not found\n\tCreating a default file, populate it before running again", config_file_path.display());
                         
-                        const DEFAULT_CONTENT: &str = "savedFolder = \nwallhavenApiKey = \n";
+                        const DEFAULT_CONTENT: &str = "savedFolder = \n";
                         fs::write(config_file_path, DEFAULT_CONTENT).unwrap();
                     } else {
                         eprintln!("{}", error);
